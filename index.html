@@ -137,6 +137,10 @@
       font-weight: 500;
     }
 
+    .filter-btn:hover {
+      background: #e5e2da;
+    }
+
     .filter-btn.active {
       background: var(--accent-primary);
       color: #fff;
@@ -421,7 +425,7 @@
           <button type="button" class="clear-group-btn" data-clear="categories">選択解除</button>
         </div>
         <div class="btn-group" id="category-filters">
-          <button type="button" class="filter-btn" data-val="健康">健康</button>
+          <button type="button" class="filter-btn" data-val="健康・美容">健康・美容</button>
           <button type="button" class="filter-btn" data-val="お金">お金</button>
           <button type="button" class="filter-btn" data-val="家族">家族</button>
           <button type="button" class="filter-btn" data-val="恋愛・結婚・独身">恋愛・結婚・独身</button>
@@ -475,7 +479,7 @@
     const GAS_WEBAPP_URL = "";
 
     const categorySubtags = {
-      "健康": ["食・体重", "睡眠", "運動", "検診・歯", "メンタル"],
+      "健康・美容": ["食・体重", "睡眠", "運動", "検診・歯", "メンタル"],
       "お金": ["貯蓄", "投資", "保険", "年金", "住まい"],
       "家族": ["親の介護", "子ども", "夫婦関係"],
       "恋愛・結婚・独身": ["婚活", "おひとりさま", "離婚・再婚"],
@@ -621,7 +625,7 @@
         targetAge: "50代",
         narrator: "51歳女性",
         gender: "女性",
-        category: "健康",
+        category: "健康・美容",
         tags: ["食・体重", "運動"],
         title: "40代の過ごし方で変わる50代のキレイ",
         url: "https://www.tiktok.com/@yumicorebody_official/video/7680786799563721992",
@@ -761,7 +765,10 @@
         const res = await fetch(GAS_WEBAPP_URL);
         const json = await res.json();
         if (Array.isArray(json.items) && json.items.length > 0) {
-          regretData = json.items;
+          regretData = json.items.map(item => ({
+            ...item,
+            category: item.category === "健康" ? "健康・美容" : item.category
+          }));
           renderCards();
         }
       } catch (err) {
