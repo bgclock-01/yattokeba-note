@@ -63,18 +63,7 @@
       font-size: 0.92rem;
       opacity: 0.92;
       max-width: 680px;
-      margin: 0 auto 14px;
-    }
-
-    .header-btn {
-      background: #fff;
-      color: var(--accent-primary);
-      border: none;
-      padding: 7px 14px;
-      border-radius: 20px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
+      margin: 0 auto;
     }
 
     .container {
@@ -396,7 +385,6 @@
     <span class="badge">30〜70代に向けた先回りガイド（YouTube・TikTok・note・ブログ）</span>
     <h1>やっとけばノート</h1>
     <p>先輩たちの「あの時やっておけば…」を先回りで防ぐ年代別リスト</p>
-    <button type="button" class="header-btn" id="sync-sheet-btn">↻ スプレッドシートの最新データを反映</button>
   </header>
 
   <div class="container">
@@ -466,7 +454,7 @@
     </section>
 
     <div class="status-bar">
-      <div>該当件数：<strong id="count-display">0</strong> 件 <span id="sync-status"></span></div>
+      <div>該当件数：<strong id="count-display">0</strong> 件</div>
       <div class="status-actions">
         <button type="button" class="reset-all-btn" id="reset-all-btn">条件をすべてリセット</button>
         <label class="toggle-saved">
@@ -484,8 +472,7 @@
   </div>
 
   <script>
-    // GAS ウェブアプリのURLを設定すると、スプレッドシートに追加されたデータが自動反映されます
-    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyeUAlRKYDt0VZ4DgKv_-Dje0BcPa6nDWNlvrDeEuVFXAHDKMlkfA6CTka6TzU27nsmhA/exec";
+    const GAS_WEBAPP_URL = "";
 
     const categorySubtags = {
       "健康": ["食・体重", "睡眠", "運動", "検診・歯", "メンタル"],
@@ -497,7 +484,6 @@
       "人間関係・趣味": ["友人関係", "孤独対策", "ライフワーク"]
     };
 
-    // note 3件・ブログ 3件・YouTube 3件・TikTok 3件（計12件）
     let regretData = [
       {
         id: "n01",
@@ -669,7 +655,6 @@
 
     const cardGrid = document.getElementById("card-grid");
     const countDisplay = document.getElementById("count-display");
-    const syncStatus = document.getElementById("sync-status");
     const subtagArea = document.getElementById("subtag-area");
     const subtagFilters = document.getElementById("subtag-filters");
     const savedOnlyCheckbox = document.getElementById("saved-only-checkbox");
@@ -771,25 +756,18 @@
     };
 
     async function syncFromSheet() {
-      if (!GAS_WEBAPP_URL) {
-        syncStatus.textContent = "（4メディア各3件・計12件表示中 / GAS URL設定で自動同期）";
-        return;
-      }
+      if (!GAS_WEBAPP_URL) return;
       try {
-        syncStatus.textContent = "（スプレッドシートと同期中...）";
         const res = await fetch(GAS_WEBAPP_URL);
         const json = await res.json();
         if (Array.isArray(json.items) && json.items.length > 0) {
           regretData = json.items;
           renderCards();
-          syncStatus.textContent = "（スプレッドシートから最新データを反映済み）";
         }
       } catch (err) {
-        syncStatus.textContent = "（同期エラー：初期データ表示中）";
+        // 通信エラー時も画面表示は維持
       }
     }
-
-    document.getElementById("sync-sheet-btn").addEventListener("click", syncFromSheet);
 
     function renderCards() {
       const filtered = regretData.filter(item => {
