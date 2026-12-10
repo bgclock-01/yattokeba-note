@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>やっとけばノート｜先輩たちの後悔を先回りで防ぐ年代別リスト</title>
+  <style>
+    :root {
+      --bg-color: #f9f8f4;
+      --card-bg: #ffffff;
+      --text-main: #2c2c2c;
+      --text-sub: #666666;
+      --accent-primary: #2b5b4c; /* 落ち着いた深緑（ノート・実用感） */
+      --accent-light: #e8f0ed;
+      --accent-warn: #d9534f;    /* 後悔・注意喚起の赤系 */
+      --accent-warn-bg: #fdf2f2;
+      --border-color: #e2dfd7;
+      --tag-bg: #f0eee9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.65;
+      padding-bottom: 60px;
+    }
+
+    /* ヘッダー */
+    header {
+      background-color: var(--accent-primary);
+      color: #fff;
+      padding: 28px 16px 32px;
+      text-align: center;
+      border-bottom: 4px solid #1e4237;
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 0.78rem;
+      padding: 3px 12px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      opacity: 0.92;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* メインコンテナ */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* フィルターパネル */
+    .filter-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .filter-group {
+      margin-bottom: 14px;
+    }
+
+    .filter-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .filter-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      background: var(--tag-bg);
+      border: 1px solid transparent;
+      color: var(--text-main);
+      padding: 6px 13px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-weight: 500;
+    }
+
+    .filter-btn:hover {
+      background: #e5e2da;
+    }
+
+    .filter-btn.active {
+      background: var(--accent-primary);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    /* サブタグエリア */
+    .subtag-area {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-color);
+      display: none;
+    }
+
+    .subtag-area.visible {
+      display: block;
+    }
+
+    .subtag-btn {
+      background: #fff;
+      border: 1px solid var(--accent-primary);
+      color: var(--accent-primary);
+      padding: 4px 11px;
+      border-radius: 14px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .subtag-btn.active {
+      background: var(--accent-light);
+      font-weight: 700;
+    }
+
+    /* ステータスバー */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    .status-bar strong {
+      color: var(--accent-primary);
+      font-size: 1.1rem;
+    }
+
+    .toggle-saved {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      background: #fff;
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+    }
+
+    /* 記事カードグリッド */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      transition: transform 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    .meta-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 4px;
+    }
+
+    .meta-age {
+      background: #2c2c2c;
+      color: #fff;
+    }
+
+    .meta-gender-m {
+      background: #e3eef8;
+      color: #1d5b96;
+    }
+
+    .meta-gender-f {
+      background: #fce8ee;
+      color: #b52b54;
+    }
+
+    .meta-cat {
+      background: var(--accent-light);
+      color: var(--accent-primary);
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.45;
+      color: #1a1a1a;
+    }
+
+    .regret-box {
+      background: var(--accent-warn-bg);
+      border-left: 3px solid var(--accent-warn);
+      padding: 10px 12px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+
+    .regret-box-label {
+      font-weight: 700;
+      color: var(--accent-warn);
+      font-size: 0.78rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .action-box {
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent-primary);
+      padding: 10px 12px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .action-box-label {
+      font-weight: 700;
+      color: var(--accent-primary);
+      font-size: 0.78rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid #f0eee9;
+      margin-top: auto;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tag-pill {
+      font-size: 0.74rem;
+      color: var(--text-sub);
+      background: var(--tag-bg);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .check-btn {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      color: var(--text-sub);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .check-btn.checked {
+      background: var(--accent-primary);
+      color: #fff;
+      border-color: var(--accent-primary);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-sub);
+      grid-column: 1 / -1;
+      background: #fff;
+      border-radius: 12px;
+      border: 1px dashed var(--border-color);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="badge">30〜60代の本音データベース</span>
+    <h1>やっとけばノート</h1>
+    <p>先輩たちの「あの時やっておけば…」を先回りで防ぐ年代別リスト</p>
+  </header>
+
+  <div class="container">
+    <!-- 絞り込みパネル -->
+    <section class="filter-panel">
+      <div class="filter-group">
+        <span class="filter-label">① 年代で絞る（後悔を語っている先輩の年代）</span>
+        <div class="btn-group" id="age-filters">
+          <button class="filter-btn active" data-val="all">すべて</button>
+          <button class="filter-btn" data-val="30代">30代</button>
+          <button class="filter-btn" data-val="40代">40代</button>
+          <button class="filter-btn" data-val="50代">50代</button>
+          <button class="filter-btn" data-val="60代">60代</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">② 性別で絞る</span>
+        <div class="btn-group" id="gender-filters">
+          <button class="filter-btn active" data-val="all">すべて</button>
+          <button class="filter-btn" data-val="男性">男性</button>
+          <button class="filter-btn" data-val="女性">女性</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">③ テーマ（7カテゴリー）</span>
+        <div class="btn-group" id="category-filters">
+          <button class="filter-btn active" data-val="all">すべて</button>
+          <button class="filter-btn" data-val="健康">健康</button>
+          <button class="filter-btn" data-val="お金">お金</button>
+          <button class="filter-btn" data-val="家族">家族</button>
+          <button class="filter-btn" data-val="恋愛・結婚・独身">恋愛・結婚・独身</button>
+          <button class="filter-btn" data-val="性とパートナーシップ">性とパートナーシップ</button>
+          <button class="filter-btn" data-val="仕事・学び">仕事・学び</button>
+          <button class="filter-btn" data-val="人間関係・趣味">人間関係・趣味</button>
+        </div>
+
+        <!-- カテゴリー連動のサブタグ -->
+        <div class="subtag-area" id="subtag-area">
+          <span class="filter-label">さらに詳しく（関連タグ）</span>
+          <div class="btn-group" id="subtag-filters"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 件数＆保存済み切り替え -->
+    <div class="status-bar">
+      <div>該当件数：<strong id="count-display">0</strong> 件</div>
+      <label class="toggle-saved">
+        <input type="checkbox" id="saved-only-checkbox">
+        <span>先回りリスト（保存済み）のみ表示</span>
+      </label>
+    </div>
+
+    <!-- 記事カード一覧 -->
+    <main class="card-grid" id="card-grid"></main>
+
+    <footer>
+      &copy; 2026 やっとけばノート (yattokeba-note) - 先輩たちの後悔を先回りで防ぐ年代別リスト
+    </footer>
+  </div>
+
+  <script>
+    // カテゴリーごとのサブタグ定義
+    const categorySubtags = {
+      "健康": ["食・体重", "睡眠", "運動", "検診・歯", "メンタル"],
+      "お金": ["貯蓄", "投資", "保険", "年金", "住まい"],
+      "家族": ["親の介護", "子ども", "夫婦関係"],
+      "恋愛・結婚・独身": ["婚活", "おひとりさま", "離婚・再婚"],
+      "性とパートナーシップ": ["更年期", "ED", "セックスレス"],
+      "仕事・学び": ["転職", "資格", "副業", "定年準備"],
+      "人間関係・趣味": ["友人関係", "孤独対策", "ライフワーク"]
+    };
+
+    // サンプルデータ（7カテゴリー網羅・リアルな切り口）
+    const regretData = [
+      {
+        id: "r01",
+        age: "40代",
+        gender: "男性",
+        category: "健康",
+        tags: ["検診・歯", "食・体重"],
+        title: "「痛くないから」と歯医者を10年サボり、インプラントで120万円飛んだ",
+        regret: "30代の忙しさを言い訳に定期検診を放置。40代で歯周病が進行し、奥歯を3本失って高額治療と食事の楽しみを奪われた。",
+        action: "半年に1回の歯科クリーニングを今すぐ予約する。電動歯ブラシとフロスを毎日の習慣にする。"
+      },
+      {
+        id: "r02",
+        age: "50代",
+        gender: "女性",
+        category: "家族",
+        tags: ["親の介護", "お金"],
+        title: "親が認知症になってからでは遅かった。銀行口座と暗証番号の未確認",
+        regret: "元気なうちに「お金の話は縁起でもない」と避けていたら、急な入院と介護施設入所の際に口座凍結で手続きが地獄化した。",
+        action: "親が70代のうちに、メインバンク・保険証券の保管場所・延命治療の希望をメモにまとめて共有しておく。"
+      },
+      {
+        id: "r03",
+        age: "50代",
+        gender: "男性",
+        category: "仕事・学び",
+        tags: ["定年準備", "副業"],
+        title: "早期退職の割増金に飛びついたが、社会保険料と「暇」の重さを甘く見ていた",
+        regret: "55歳で早期退職。翌年の住民税・国保の請求額に青ざめ、さらに会社の肩書きを失ったことで社会との接点がゼロになった。",
+        action: "退職の3年前から「退職翌年の税金試算」と、会社以外のコミュニティや月5万円稼げる副業の種まきを始める。"
+      },
+      {
+        id: "r04",
+        age: "30代",
+        gender: "女性",
+        category: "お金",
+        tags: ["投資", "保険"],
+        title: "営業マンに勧められるがまま貯蓄型保険に入り、10年間機会損失を出した",
+        regret: "20代後半で入った外貨建て保険。解約返戻金が元本割れするため動けず、その分をインデックス投資に回していればと後悔。",
+        action: "「保障」と「資産運用」は切り分ける。不要な特約を削り、つみたて投資枠で長期分散投資を自動化する。"
+      },
+      {
+        id: "r05",
+        age: "40代",
+        gender: "男性",
+        category: "性とパートナーシップ",
+        tags: ["セックスレス", "ED"],
+        title: "仕事と育児の疲れで「また今度」を繰り返し、気づけば10年レスに突入",
+        regret: "40代半ばでいざ向き合おうとしても、お互いに今さら恥ずかしく、男性機能の衰えも重なって夫婦というより同居人になった。",
+        action: "レス期間が1年を超える前に、手をつなぐ・二人で外食するなどスキンシップのハードルを下げて対話する。"
+      },
+      {
+        id: "r06",
+        age: "60代",
+        gender: "男性",
+        category: "人間関係・趣味",
+        tags: ["孤独対策", "友人関係"],
+        title: "定年退職した翌日、スマホの通知が鳴らなくなり「会社人間」の末路を痛感",
+        regret: "現役時代は「仕事が趣味」と豪語していたが、退職後は平日にランチへ誘える友人が一人もおらず、家に閉じこもりがちに。",
+        action: "40〜50代のうちに、利害関係のない趣味のサークルや地域の集まりに1つだけでも顔を出しておく。"
+      },
+      {
+        id: "r07",
+        age: "40代",
+        gender: "女性",
+        category: "性とパートナーシップ",
+        tags: ["更年期", "メンタル"],
+        title: "原因不明のイライラと不眠を「性格の問題」と思い込み、家庭が崩壊寸前に",
+        regret: "40代後半から急に感情のコントロールが効かなくなり夫や子どもに当たり散らした。婦人科で更年期障害と診断されもっと早く行けばと涙。",
+        action: "40代に入ったら基礎体温や体調ログをつけ、不調が2週間続いたら我慢せず婦人科・更年期外来を受診する。"
+      },
+      {
+        id: "r08",
+        age: "50代",
+        gender: "女性",
+        category: "恋愛・結婚・独身",
+        tags: ["おひとりさま", "住まい"],
+        title: "賃貸暮らしのまま50代後半になり、老後の住宅審査の厳しさに焦り始めた",
+        regret: "身軽さを優先してずっと賃貸だったが、定年後の収入減を見据えると高齢単身者の入居審査が想像以上に厳しい現実を知った。",
+        action: "40代〜50代前半の安定した収入があるうちに、コンパクトな中古マンション購入や終の棲家の資金計画を立てる。"
+      },
+      {
+        id: "r09",
+        age: "30代",
+        gender: "男性",
+        category: "健康",
+        tags: ["睡眠", "メンタル"],
+        title: "「寝る間を惜しんで働く」を美徳にしていたら、30代後半で自律神経を壊した",
+        regret: "毎日4〜5時間睡眠でカフェイン漬けの生活。ある朝突然起き上がれなくなり、休職とキャリアの大幅な軌道修正を余儀なくされた。",
+        action: "睡眠時間を「削るコスト」ではなく「最優先の予定」としてスケジュール帳に先に確保する。"
+      }
+    ];
+
+    // 状態管理
+    let state = {
+      age: "all",
+      gender: "all",
+      category: "all",
+      subtag: "all",
+      savedOnly: false,
+      savedIds: JSON.parse(localStorage.getItem("yattokeba_saved") || "[]")
+    };
+
+    // DOM要素
+    const cardGrid = document.getElementById("card-grid");
+    const countDisplay = document.getElementById("count-display");
+    const subtagArea = document.getElementById("subtag-area");
+    const subtagFilters = document.getElementById("subtag-filters");
+    const savedOnlyCheckbox = document.getElementById("saved-only-checkbox");
+
+    // フィルターボタンのセットアップ
+    function setupFilterGroup(containerId, stateKey, callback) {
+      const container = document.getElementById(containerId);
+      container.addEventListener("click", (e) => {
+        if (!e.target.classList.contains("filter-btn")) return;
+        container.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+        e.target.classList.add("active");
+        state[stateKey] = e.target.dataset.val;
+        if (callback) callback(state[stateKey]);
+        renderCards();
+      });
+    }
+
+    setupFilterGroup("age-filters", "age");
+    setupFilterGroup("gender-filters", "gender");
+    setupFilterGroup("category-filters", "category", (selectedCat) => {
+      state.subtag = "all";
+      updateSubtags(selectedCat);
+    });
+
+    // サブタグ表示更新
+    function updateSubtags(category) {
+      if (category === "all" || !categorySubtags[category]) {
+        subtagArea.classList.remove("visible");
+        subtagFilters.innerHTML = "";
+        return;
+      }
+
+      const tags = categorySubtags[category];
+      subtagFilters.innerHTML = `
+        <button class="subtag-btn active" data-val="all">すべて</button>
+        ${tags.map(t => `<button class="subtag-btn" data-val="${t}">#${t}</button>`).join("")}
+      `;
+      subtagArea.classList.add("visible");
+    }
+
+    // サブタグクリックイベント
+    subtagFilters.addEventListener("click", (e) => {
+      if (!e.target.classList.contains("subtag-btn")) return;
+      subtagFilters.querySelectorAll(".subtag-btn").forEach(btn => btn.classList.remove("active"));
+      e.target.classList.add("active");
+      state.subtag = e.target.dataset.val;
+      renderCards();
+    });
+
+    // 保存済みのみ表示トグル
+    savedOnlyCheckbox.addEventListener("change", (e) => {
+      state.savedOnly = e.target.checked;
+      renderCards();
+    });
+
+    // 保存ボタンのトグル処理
+    window.toggleSave = function(id) {
+      const idx = state.savedIds.indexOf(id);
+      if (idx === -1) {
+        state.savedIds.push(id);
+      } else {
+        state.savedIds.splice(idx, 1);
+      }
+      localStorage.setItem("yattokeba_saved", JSON.stringify(state.savedIds));
+      renderCards();
+    };
+
+    // カード描画
+    function renderCards() {
+      const filtered = regretData.filter(item => {
+        if (state.age !== "all" && item.age !== state.age) return false;
+        if (state.gender !== "all" && item.gender !== state.gender) return false;
+        if (state.category !== "all" && item.category !== state.category) return false;
+        if (state.subtag !== "all" && !item.tags.includes(state.subtag)) return false;
+        if (state.savedOnly && !state.savedIds.includes(item.id)) return false;
+        return true;
+      });
+
+      countDisplay.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        cardGrid.innerHTML = `
+          <div class="empty-state">
+            条件に一致する「後悔リスト」がまだありません。<br>
+            別の年代やテーマを選択してみてください。
+          </div>
+        `;
+        return;
+      }
+
+      cardGrid.innerHTML = filtered.map(item => {
+        const isChecked = state.savedIds.includes(item.id);
+        const genderClass = item.gender === "男性" ? "meta-gender-m" : "meta-gender-f";
+        return `
+          <article class="card">
+            <div>
+              <div class="card-meta">
+                <span class="meta-badge meta-age">${item.age}</span>
+                <span class="meta-badge ${genderClass}">${item.gender}</span>
+                <span class="meta-badge meta-cat">${item.category}</span>
+              </div>
+              <h2 class="card-title">${item.title}</h2>
+              <div class="regret-box">
+                <span class="regret-box-label">先輩の後悔・リアルな現実</span>
+                ${item.regret}
+              </div>
+              <div class="action-box">
+                <span class="action-box-label">今すぐできる先回り対策</span>
+                ${item.action}
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="card-tags">
+                ${item.tags.map(t => `<span class="tag-pill">#${t}</span>`).join("")}
+              </div>
+              <button class="check-btn ${isChecked ? "checked" : ""}" onclick="toggleSave('${item.id}')">
+                ${isChecked ? "✓ 先回りリスト済" : "＋ リストに追加"}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // 初期描画
+    renderCards();
+  </script>
+</body>
+</html>
