@@ -66,13 +66,6 @@
       margin: 0 auto 14px;
     }
 
-    .header-actions {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
     .header-btn {
       background: #fff;
       color: var(--accent-primary);
@@ -82,12 +75,6 @@
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
-    }
-
-    .header-btn.secondary {
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.45);
     }
 
     .container {
@@ -287,6 +274,11 @@
       color: #b52b54;
     }
 
+    .meta-gender-all {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
     .meta-cat {
       background: var(--accent-light);
       color: var(--accent-primary);
@@ -390,80 +382,6 @@
       border-color: var(--accent-primary);
     }
 
-    /* 追加フォームモーダル */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.45);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: #fff;
-      border-radius: 12px;
-      max-width: 540px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 22px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .modal-close {
-      background: none;
-      border: none;
-      font-size: 1.4rem;
-      cursor: pointer;
-      color: var(--text-sub);
-    }
-
-    .form-row {
-      margin-bottom: 12px;
-    }
-
-    .form-row label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .form-row input, .form-row select, .form-row textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
-      font-size: 0.9rem;
-      font-family: inherit;
-    }
-
-    .submit-btn {
-      width: 100%;
-      background: var(--accent-primary);
-      color: #fff;
-      border: none;
-      padding: 10px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
     footer {
       text-align: center;
       font-size: 0.8rem;
@@ -475,13 +393,10 @@
 <body>
 
   <header>
-    <span class="badge">30〜70代に向けた先回りガイド（note・ブログ連携）</span>
+    <span class="badge">30〜70代に向けた先回りガイド（YouTube・TikTok・note・ブログ）</span>
     <h1>やっとけばノート</h1>
     <p>先輩たちの「あの時やっておけば…」を先回りで防ぐ年代別リスト</p>
-    <div class="header-actions">
-      <button type="button" class="header-btn" id="open-add-modal">＋ 記事・後悔を自動追加</button>
-      <button type="button" class="header-btn secondary" id="sync-sheet-btn">↻ スプレッドシート同期</button>
-    </div>
+    <button type="button" class="header-btn" id="sync-sheet-btn">↻ スプレッドシートの最新データを反映</button>
   </header>
 
   <div class="container">
@@ -508,6 +423,7 @@
         <div class="btn-group" id="gender-filters">
           <button type="button" class="filter-btn" data-val="男性">男性</button>
           <button type="button" class="filter-btn" data-val="女性">女性</button>
+          <button type="button" class="filter-btn" data-val="共通">共通</button>
         </div>
       </div>
 
@@ -537,10 +453,12 @@
 
       <div class="filter-group">
         <div class="filter-header">
-          <span class="filter-label">④ メディア（note・ブログなど・複数選択可）</span>
+          <span class="filter-label">④ メディア（YouTube・TikTok・note・ブログ・複数選択可）</span>
           <button type="button" class="clear-group-btn" data-clear="media">選択解除</button>
         </div>
         <div class="btn-group" id="media-filters">
+          <button type="button" class="filter-btn" data-val="YouTube">YouTube</button>
+          <button type="button" class="filter-btn" data-val="TikTok">TikTok</button>
           <button type="button" class="filter-btn" data-val="note">note</button>
           <button type="button" class="filter-btn" data-val="ブログ">ブログ</button>
         </div>
@@ -565,77 +483,8 @@
     </footer>
   </div>
 
-  <!-- 新規追加モーダル -->
-  <div class="modal-backdrop" id="add-modal">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>記事・後悔データの自動追加</h3>
-        <button type="button" class="modal-close" id="close-add-modal">&times;</button>
-      </div>
-      <form id="add-regret-form">
-        <div class="form-row">
-          <label>メディア</label>
-          <select name="media" required>
-            <option value="note">note</option>
-            <option value="ブログ">ブログ</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <label>気になる年代</label>
-          <select name="targetAge" required>
-            <option value="30代">30代</option>
-            <option value="40代">40代</option>
-            <option value="50代">50代</option>
-            <option value="60代">60代</option>
-            <option value="70代">70代</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <label>性別</label>
-          <select name="gender" required>
-            <option value="男性">男性</option>
-            <option value="女性">女性</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <label>テーマ</label>
-          <select name="category" required>
-            <option value="健康">健康</option>
-            <option value="お金">お金</option>
-            <option value="家族">家族</option>
-            <option value="恋愛・結婚・独身">恋愛・結婚・独身</option>
-            <option value="性とパートナーシップ">性とパートナーシップ</option>
-            <option value="仕事・学び">仕事・学び</option>
-            <option value="人間関係・趣味">人間関係・趣味</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <label>サブタグ（カンマ区切り・例：転職, 定年準備）</label>
-          <input type="text" name="tags" placeholder="転職, 定年準備">
-        </div>
-        <div class="form-row">
-          <label>記事タイトル</label>
-          <input type="text" name="title" required placeholder="例：50代で気づいた40代のうちにやっておくべきこと">
-        </div>
-        <div class="form-row">
-          <label>記事URL</label>
-          <input type="url" name="url" required placeholder="https://...">
-        </div>
-        <div class="form-row">
-          <label>後悔の要約</label>
-          <textarea name="regret" rows="3" required placeholder="やっておけばよかったと感じるポイント"></textarea>
-        </div>
-        <div class="form-row">
-          <label>今すぐできる先回り対策</label>
-          <textarea name="action" rows="2" required placeholder="今から着手すべき具体的な行動"></textarea>
-        </div>
-        <button type="submit" class="submit-btn">追加してスプレッドシートへ送信</button>
-      </form>
-    </div>
-  </div>
-
   <script>
-    // スプレッドシート連携用GAS WebアプリURLを設定するとシートと自動同期・自動追記します
+    // GAS ウェブアプリのURLを設定すると、スプレッドシートに追加されたデータが自動反映されます
     const GAS_WEBAPP_URL = "";
 
     const categorySubtags = {
@@ -648,7 +497,7 @@
       "人間関係・趣味": ["友人関係", "孤独対策", "ライフワーク"]
     };
 
-    // 各メディア3件ずつ（計6件）の初期データ
+    // note 3件・ブログ 3件・YouTube 3件・TikTok 3件（計12件）
     let regretData = [
       {
         id: "n01",
@@ -724,9 +573,87 @@
         category: "お金",
         tags: ["貯蓄", "投資"],
         title: "40代独身女性が「今」やってはいけない3つのこと",
-        url: "https://mylifefp.com/fp/2025/04/28/40%E4%BB%A3%E7%8B%AC%E8%BA%AB%E5%A5%B3%E6%80%A7%E3%81%8C%E3%80%8C%E4%BB%8A%E3%80%8D%E3%82%84%E3%81%A3%E3%81%A6%E3%81%AF%E3%81%84%E3%81%91%E3%81%AA%E1%81%843%E3%81%A4%E3%81%AE%E3%81%93%E3%81%A8/",
+        url: "https://mylifefp.com/fp/2025/04/28/40%E4%BB%A3%E7%8B%AC%E8%BA%AB%E5%A5%B3%E6%80%A7%E3%81%8C%E3%80%8C%E4%BB%8A%E3%80%8D%E3%82%84%E3%81%A3%E3%81%A6%E3%81%AF%E3%81%84%E3%81%91%E3%81%AA%E3%81%843%E3%81%A4%E3%81%AE%E3%81%93%E3%81%A8/",
         regret: "「どうにかなるだろう」と放置していると、後から「あのときにやっておけばよかった」と後悔しやすい。",
         action: "40代のうちに資金計画や生活防衛の仕組みを具体化し、放置しない習慣を作る。"
+      },
+      {
+        id: "y01",
+        media: "YouTube",
+        targetAge: "70代",
+        narrator: "シニア世代",
+        gender: "共通",
+        category: "お金",
+        tags: ["年金", "貯蓄", "親の介護"],
+        title: "【「あの時、やればよかった…」】70代で後悔する前に知ってほしい",
+        url: "https://www.youtube.com/watch?v=404YBDqVS4M",
+        regret: "60代・70代になってから医療や介護の資金配分・お金の使いどきで迷ったり後悔したりするケースがある。",
+        action: "医療・介護に備える資金と、元気なうちに経験・生活を楽しむお金のバランスを早めに設計しておく。"
+      },
+      {
+        id: "y02",
+        media: "YouTube",
+        targetAge: "70代",
+        narrator: "シニア世代",
+        gender: "共通",
+        category: "お金",
+        tags: ["貯蓄", "住まい"],
+        title: "【警告】シニア世代に多い後悔する買い物の実態！",
+        url: "https://music.youtube.com/podcast/vVLNi2k3JCs",
+        regret: "シニア世代になってから「これは正直いらなかった」「買って後悔した」と感じた買い物・出費パターンがある。",
+        action: "衝動買いや使わなくなるモノを増やす前に、本当に必要な支出かどうかを見極める基準を持つ。"
+      },
+      {
+        id: "y03",
+        media: "YouTube",
+        targetAge: "60代",
+        narrator: "60代女性",
+        gender: "女性",
+        category: "人間関係・趣味",
+        tags: ["孤独対策", "ライフワーク"],
+        title: "【老後の後悔を減らす】手放してラクになる『今すぐやめたいこと５選』｜60代からのシニア女性の生き方処方箋",
+        url: "https://www.youtube.com/hashtag/%E8%80%81%E5%BE%8C%E3%81%AE%E5%BE%8C%E6%82%94",
+        regret: "年齢を重ねてから執着や不要な習慣を抱え込むと、気力や時間の自由度が下がり後悔につながりやすい。",
+        action: "60代以降に向けて、手放すべき習慣や持ち物を早めに整理し、自分がラクでいられる生き方を整える。"
+      },
+      {
+        id: "t01",
+        media: "TikTok",
+        targetAge: "30代",
+        narrator: "30代・40代向け",
+        gender: "共通",
+        category: "仕事・学び",
+        tags: ["転職", "副業"],
+        title: "【40歳で人生が変わった】だからこそ 30代で自分の可能性…",
+        url: "https://www.tiktok.com/@toshie_smile/video/7573168106835594514?lang=ar",
+        regret: "30代のうちに自分の可能性や行動の幅を狭めたままだと、40代以降の転機で選択肢が限られやすい。",
+        action: "30代のうちから小さな挑戦や自己投資を重ね、40代以降に動ける土台を作っておく。"
+      },
+      {
+        id: "t02",
+        media: "TikTok",
+        targetAge: "50代",
+        narrator: "51歳女性",
+        gender: "女性",
+        category: "健康",
+        tags: ["食・体重", "運動"],
+        title: "40代の過ごし方で変わる50代のキレイ",
+        url: "https://www.tiktok.com/@yumicorebody_official/video/7680786799563721992",
+        regret: "51歳になってから、40代のうちに無理な我慢ダイエットではなく体づくり・ケアをしておけばよかったと感じる点がある。",
+        action: "40代のうちから極端な制限ではなく、50代以降も動ける体と美容習慣をコツコツ整える。"
+      },
+      {
+        id: "t03",
+        media: "TikTok",
+        targetAge: "30代",
+        narrator: "30代女性",
+        gender: "女性",
+        category: "仕事・学び",
+        tags: ["転職", "副業"],
+        title: "思っている以上にあっという間。仕事も恋愛も、自分磨き…",
+        url: "https://www.tiktok.com/@olunder30_support/photo/7707636500871056660",
+        regret: "「まだ時間がある」と思っているうちに月日が経ち、仕事・恋愛・自己投資で「もっと早く動けばよかった」と感じやすい。",
+        action: "20代〜30代のうちから先延ばしを減らし、興味のあることや準備に少しずつ着手する。"
       }
     ];
 
@@ -843,69 +770,26 @@
       renderCards();
     };
 
-    // スプレッドシート（GAS Webアプリ）からの自動読み込み
     async function syncFromSheet() {
       if (!GAS_WEBAPP_URL) {
-        syncStatus.textContent = "（初期6件表示中・GAS URL設定でシート自動同期）";
+        syncStatus.textContent = "（4メディア各3件・計12件表示中 / GAS URL設定で自動同期）";
         return;
       }
       try {
-        syncStatus.textContent = "（シート同期中...）";
+        syncStatus.textContent = "（スプレッドシートと同期中...）";
         const res = await fetch(GAS_WEBAPP_URL);
         const json = await res.json();
         if (Array.isArray(json.items) && json.items.length > 0) {
           regretData = json.items;
           renderCards();
-          syncStatus.textContent = "（スプレッドシートと同期済み）";
+          syncStatus.textContent = "（スプレッドシートから最新データを反映済み）";
         }
       } catch (err) {
-        syncStatus.textContent = "（同期エラー：ローカルデータ表示中）";
+        syncStatus.textContent = "（同期エラー：初期データ表示中）";
       }
     }
 
     document.getElementById("sync-sheet-btn").addEventListener("click", syncFromSheet);
-
-    // 新規データ追加モーダル
-    const addModal = document.getElementById("add-modal");
-    document.getElementById("open-add-modal").addEventListener("click", () => addModal.classList.add("open"));
-    document.getElementById("close-add-modal").addEventListener("click", () => addModal.classList.remove("open"));
-
-    document.getElementById("add-regret-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const newItem = {
-        id: (fd.get("media") === "note" ? "n" : "b") + String(Date.now()).slice(-4),
-        media: fd.get("media"),
-        targetAge: fd.get("targetAge"),
-        narrator: `${fd.get("targetAge")}${fd.get("gender")}`,
-        gender: fd.get("gender"),
-        category: fd.get("category"),
-        tags: String(fd.get("tags") || "").split(",").map(s => s.trim()).filter(Boolean),
-        title: fd.get("title"),
-        url: fd.get("url"),
-        regret: fd.get("regret"),
-        action: fd.get("action")
-      };
-
-      regretData.unshift(newItem);
-      renderCards();
-      e.target.reset();
-      addModal.classList.remove("open");
-
-      if (GAS_WEBAPP_URL) {
-        try {
-          await fetch(GAS_WEBAPP_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(newItem)
-          });
-          syncStatus.textContent = "（スプレッドシートへ自動追記しました）";
-        } catch (err) {
-          syncStatus.textContent = "（画面反映済み・シート送信は要確認）";
-        }
-      }
-    });
 
     function renderCards() {
       const filtered = regretData.filter(item => {
@@ -927,7 +811,7 @@
 
       cardGrid.innerHTML = filtered.map(item => {
         const isChecked = state.savedIds.includes(item.id);
-        const genderClass = item.gender === "男性" ? "meta-gender-m" : "meta-gender-f";
+        const genderClass = item.gender === "男性" ? "meta-gender-m" : item.gender === "女性" ? "meta-gender-f" : "meta-gender-all";
         return `
           <article class="card">
             <div>
@@ -938,9 +822,9 @@
                 <span class="meta-badge meta-media">${item.media}</span>
               </div>
               <h2 class="card-title">${item.title}</h2>
-              ${item.url ? `<a class="source-link" href="${item.url}" target="_blank" rel="noopener noreferrer">元記事を開く ↗</a>` : ""}
+              ${item.url ? `<a class="source-link" href="${item.url}" target="_blank" rel="noopener noreferrer">元記事・動画を開く ↗</a>` : ""}
               <div class="regret-box">
-                <span class="regret-box-label">先輩（${item.narrator}）のリアルな後悔</span>
+                <span class="regret-box-label">先輩（${item.narrator || item.gender}）のリアルな後悔</span>
                 ${item.regret}
               </div>
               <div class="action-box">
