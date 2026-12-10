@@ -16,6 +16,8 @@
       --accent-warn-bg: #fdf2f2;
       --border-color: #e2dfd7;
       --tag-bg: #f0eee9;
+      --media-bg: #eef2ff;
+      --media-text: #3730a3;
     }
 
     * {
@@ -288,6 +290,11 @@
       color: var(--accent-primary);
     }
 
+    .meta-media {
+      background: var(--media-bg);
+      color: var(--media-text);
+    }
+
     .card-title {
       font-size: 1.08rem;
       font-weight: 700;
@@ -442,16 +449,28 @@
           <button type="button" class="filter-btn" data-val="性とパートナーシップ">性とパートナーシップ</button>
           <button type="button" class="filter-btn" data-val="仕事・学び">仕事・学び</button>
           <button type="button" class="filter-btn" data-val="人間関係・趣味">人間関係・趣味</button>
-          <button type="button" class="filter-btn" data-val="メディア">メディア</button>
         </div>
 
-        <!-- 選択中テーマに連動するサブタグ（複数選択可） -->
         <div class="subtag-area" id="subtag-area">
           <div class="filter-header">
-            <span class="filter-label">④ 関連サブタグ（複数選択可・未選択＝すべて）</span>
+            <span class="filter-label">関連サブタグ（複数選択可・未選択＝すべて）</span>
             <button type="button" class="clear-group-btn" data-clear="subtags">タグ解除</button>
           </div>
           <div class="btn-group" id="subtag-filters"></div>
+        </div>
+      </div>
+
+      <!-- ④ メディア（YouTube / TikTok / みんエジ・Web / SNS など・複数選択可） -->
+      <div class="filter-group">
+        <div class="filter-header">
+          <span class="filter-label">④ メディア（YouTube・TikTok・みんエジなど・複数選択可）</span>
+          <button type="button" class="clear-group-btn" data-clear="media">選択解除</button>
+        </div>
+        <div class="btn-group" id="media-filters">
+          <button type="button" class="filter-btn" data-val="YouTube">YouTube</button>
+          <button type="button" class="filter-btn" data-val="TikTok">TikTok</button>
+          <button type="button" class="filter-btn" data-val="みんエジ・Web">みんエジ・Web</button>
+          <button type="button" class="filter-btn" data-val="SNS・その他">SNS・その他</button>
         </div>
       </div>
     </section>
@@ -482,8 +501,7 @@
       "恋愛・結婚・独身": ["婚活", "おひとりさま", "離婚・再婚"],
       "性とパートナーシップ": ["更年期", "ED", "セックスレス"],
       "仕事・学び": ["転職", "資格", "副業", "定年準備"],
-      "人間関係・趣味": ["友人関係", "孤独対策", "ライフワーク"],
-      "メディア": ["動画・配信", "SNS・ニュース", "書籍・活字", "ラジオ・音声"]
+      "人間関係・趣味": ["友人関係", "孤独対策", "ライフワーク"]
     };
 
     const regretData = [
@@ -493,6 +511,7 @@
         narrator: "40代男性",
         gender: "男性",
         category: "健康",
+        media: "YouTube",
         tags: ["検診・歯", "食・体重"],
         title: "40代で歯周病が進行。「痛くないから」と10年サボりインプラントで120万円",
         regret: "30代の忙しさを言い訳に定期検診を放置。40代になって歯を3本失い、高額治療と食事の楽しみを奪われた。",
@@ -504,6 +523,7 @@
         narrator: "50代女性",
         gender: "女性",
         category: "家族",
+        media: "みんエジ・Web",
         tags: ["親の介護", "お金"],
         title: "50代で直面する「親の口座凍結・介護の壁」。元気なうちの聞き取りが命綱",
         regret: "元気なうちに「お金の話は縁起でもない」と避けていたら、急な入院と施設入所の際に手続きが地獄化した。",
@@ -515,6 +535,7 @@
         narrator: "50代男性",
         gender: "男性",
         category: "仕事・学び",
+        media: "YouTube",
         tags: ["定年準備", "副業"],
         title: "50代後半〜60代を見据えた早期退職・定年準備。税金と「暇」の重さを甘く見るな",
         regret: "55歳で早期退職。翌年の住民税・国保の請求額に青ざめ、さらに会社の肩書きを失ったことで社会との接点がゼロになった。",
@@ -526,6 +547,7 @@
         narrator: "30代女性",
         gender: "女性",
         category: "お金",
+        media: "TikTok",
         tags: ["投資", "保険"],
         title: "30代のうちに見直したい貯蓄型保険。10年間の機会損失を防ぐ考え方",
         regret: "20代後半で入った外貨建て保険。解約返戻金が元本割れするため動けず、その分をインデックス投資に回していればと後悔。",
@@ -537,6 +559,7 @@
         narrator: "40代男性",
         gender: "男性",
         category: "性とパートナーシップ",
+        media: "SNS・その他",
         tags: ["セックスレス", "ED"],
         title: "40代で急増するセックスレスと身体の変化。「また今度」を続けると戻れない",
         regret: "仕事と育児の疲れで後回しにしたら、気づけば10年レス。40代半ばで向き合おうとしても今さら恥ずかしく同居人になった。",
@@ -548,6 +571,7 @@
         narrator: "60代男性",
         gender: "男性",
         category: "人間関係・趣味",
+        media: "みんエジ・Web",
         tags: ["孤独対策", "友人関係"],
         title: "60代・定年後のリアルな孤独。「仕事が趣味」だった人が陥る平日の空白",
         regret: "現役時代は仕事一筋だったが、退職後は平日にランチへ誘える友人が一人もおらず、家に閉じこもりがちになった。",
@@ -559,6 +583,7 @@
         narrator: "40代女性",
         gender: "女性",
         category: "性とパートナーシップ",
+        media: "TikTok",
         tags: ["更年期", "メンタル"],
         title: "40代後半のイライラ・不眠は更年期のサインかも。我慢する前に受診を",
         regret: "感情のコントロールが効かなくなり家族に当たり散らした。婦人科で更年期障害と診断されもっと早く行けばと涙。",
@@ -570,6 +595,7 @@
         narrator: "50代女性",
         gender: "女性",
         category: "恋愛・結婚・独身",
+        media: "みんエジ・Web",
         tags: ["おひとりさま", "住まい"],
         title: "老後（60代以降）の住まい問題。50代のうちに知っておきたい賃貸の壁",
         regret: "身軽さを優先してずっと賃貸だったが、定年後の収入減を見据えると高齢単身者の入居審査が想像以上に厳しい現実を知った。",
@@ -581,6 +607,7 @@
         narrator: "30代男性",
         gender: "男性",
         category: "健康",
+        media: "YouTube",
         tags: ["睡眠", "メンタル"],
         title: "30代の無理な睡眠削りは危険信号。自律神経を壊す前に睡眠を最優先に",
         regret: "毎日4〜5時間睡眠でカフェイン漬けの生活。30代後半で突然起き上がれなくなり、休職とキャリアの軌道修正を余儀なくされた。",
@@ -592,6 +619,7 @@
         narrator: "70代男性",
         gender: "男性",
         category: "健康",
+        media: "YouTube",
         tags: ["運動", "睡眠"],
         title: "70代で「運転免許返納」と「脚力低下」が同時に来た。歩く習慣が命綱",
         regret: "車移動に頼りきっていた結果、70代で足腰が弱り、外出が億劫になって一気に体力が落ちた。50〜60代から歩く癖をつけておけばよかった。",
@@ -603,41 +631,20 @@
         narrator: "70代女性",
         gender: "女性",
         category: "家族",
+        media: "みんエジ・Web",
         tags: ["親の介護", "住まい"],
         title: "70代になって痛感した「家の片付け・生前整理」は元気なうちが鉄則",
         regret: "モノを溜め込んだまま70代に入り、体力気力が落ちた状態で遺品・生前整理をするのが想像以上に重労働になっている。",
         action: "「使っていないモノを年100個手放す」ルールを作り、子どもに負担を残さない仕組みを少しずつ整える。"
-      },
-      {
-        id: "r12",
-        targetAge: "40代",
-        narrator: "40代女性",
-        gender: "女性",
-        category: "メディア",
-        tags: ["SNS・ニュース", "動画・配信"],
-        title: "SNSの「キラキラ比較」とショート動画で毎晩1時間溶け、自己肯定感が低下",
-        regret: "他人の成功や完璧な育児投稿を眺めては焦り、寝る前の動画視聴で睡眠の質も悪化。自分の軸を見失いかけた。",
-        action: "フォロー整理と通知オフを徹底し、「見る時間」ではなく「自分が手を動かす・休む時間」を先に確保する。"
-      },
-      {
-        id: "r13",
-        targetAge: "50代",
-        narrator: "50代男性",
-        gender: "男性",
-        category: "メディア",
-        tags: ["書籍・活字", "SNS・ニュース"],
-        title: "煽りニュースとSNSの意見合戦ばかり追い、深い思考力と読書習慣を失った",
-        regret: "短文の刺激に慣れすぎて、まとまった本を落ち着いて読む集中力が落ちた。50代になり、自分の頭で考える力が弱まったと感じる。",
-        action: "通勤や就寝前の30分はスマホを別室に置き、書籍や長文記事でじっくり思考する時間を意識的に作る。"
       }
     ];
 
-    // 複数選択対応の状態管理（配列で保持。空配列＝その条件は全対象）
     let state = {
       ages: [],
       genders: [],
       categories: [],
       subtags: [],
+      media: [],
       savedOnly: false,
       savedIds: JSON.parse(localStorage.getItem("yattokeba_saved") || "[]")
     };
@@ -683,6 +690,7 @@
     setupMultiFilterGroup("category-filters", "categories", () => {
       updateSubtags();
     });
+    setupMultiFilterGroup("media-filters", "media");
 
     function getAvailableSubtags() {
       const targetCats = state.categories.length > 0
@@ -704,7 +712,6 @@
       }
 
       const availableTags = getAvailableSubtags();
-      // 選択解除されたカテゴリーに属するサブタグがあれば除外
       state.subtags = state.subtags.filter(t => availableTags.includes(t));
 
       subtagFilters.innerHTML = availableTags
@@ -721,7 +728,6 @@
       renderCards();
     });
 
-    // グループごとの選択解除ボタン
     document.querySelectorAll(".clear-group-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const key = btn.dataset.clear;
@@ -733,22 +739,24 @@
           updateSubtags();
         }
         if (key === "subtags") syncActiveButtons("subtag-filters", state.subtags);
+        if (key === "media") syncActiveButtons("media-filters", state.media);
         renderCards();
       });
     });
 
-    // 全条件リセット
     resetAllBtn.addEventListener("click", () => {
       state.ages = [];
       state.genders = [];
       state.categories = [];
       state.subtags = [];
+      state.media = [];
       state.savedOnly = false;
       savedOnlyCheckbox.checked = false;
 
       syncActiveButtons("age-filters", state.ages);
       syncActiveButtons("gender-filters", state.genders);
       syncActiveButtons("category-filters", state.categories);
+      syncActiveButtons("media-filters", state.media);
       updateSubtags();
       renderCards();
     });
@@ -775,6 +783,7 @@
         if (state.genders.length > 0 && !state.genders.includes(item.gender)) return false;
         if (state.categories.length > 0 && !state.categories.includes(item.category)) return false;
         if (state.subtags.length > 0 && !item.tags.some(t => state.subtags.includes(t))) return false;
+        if (state.media.length > 0 && !state.media.includes(item.media)) return false;
         if (state.savedOnly && !state.savedIds.includes(item.id)) return false;
         return true;
       });
@@ -801,6 +810,7 @@
                 <span class="meta-badge meta-age">${item.targetAge}向け</span>
                 <span class="meta-badge ${genderClass}">${item.gender}</span>
                 <span class="meta-badge meta-cat">${item.category}</span>
+                <span class="meta-badge meta-media">${item.media}</span>
               </div>
               <h2 class="card-title">${item.title}</h2>
               <div class="regret-box">
