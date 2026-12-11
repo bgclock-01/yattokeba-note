@@ -112,22 +112,73 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
       margin-bottom: 20px;
     }
 
-    .filter-group label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 6px;
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
-    select, input[type="search"] {
+    .filter-label {
+      min-width: 110px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .filter-chip[aria-pressed="true"] {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .filter-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 4px;
+      border-top: 1px solid var(--border);
+    }
+
+    .keyword-wrap {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    input[type="search"] {
       width: 100%;
       padding: 9px 12px;
       border: 1px solid var(--border);
@@ -135,6 +186,21 @@
       font-size: 14px;
       background: #fff;
       color: var(--text);
+    }
+
+    .reset-btn {
+      border: 1px solid var(--border);
+      background: var(--tag-bg);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      background: #e5e7eb;
     }
 
     .cards {
@@ -274,45 +340,44 @@
       </div>
     </section>
 
-    <section class="filters" aria-label="絞り込み検索">
-      <div class="filter-group">
-        <label for="filter-age">気になる年代</label>
-        <select id="filter-age">
-          <option value="ALL">すべて（30代〜70代）</option>
-          <option value="30代">30代</option>
-          <option value="40代">40代</option>
-          <option value="50代">50代</option>
-          <option value="60代">60代</option>
-          <option value="70代">70代</option>
-        </select>
+    <section class="filters" aria-label="絞り込み検索（複数選択可）">
+      <div class="filter-row">
+        <span class="filter-label">気になる年代<br><small>（複数選択可）</small></span>
+        <div class="chip-group" id="chips-age">
+          <button type="button" class="filter-chip" data-group="age" data-value="30代" aria-pressed="false">30代</button>
+          <button type="button" class="filter-chip" data-group="age" data-value="40代" aria-pressed="false">40代</button>
+          <button type="button" class="filter-chip" data-group="age" data-value="50代" aria-pressed="false">50代</button>
+          <button type="button" class="filter-chip" data-group="age" data-value="60代" aria-pressed="false">60代</button>
+          <button type="button" class="filter-chip" data-group="age" data-value="70代" aria-pressed="false">70代</button>
+        </div>
       </div>
 
-      <div class="filter-group">
-        <label for="filter-category">テーマ</label>
-        <select id="filter-category">
-          <option value="ALL">すべて</option>
-          <option value="仕事・学び">仕事・学び</option>
-          <option value="お金">お金</option>
-          <option value="健康・美容">健康・美容</option>
-          <option value="家族">家族</option>
-          <option value="人間関係・趣味">人間関係・趣味</option>
-        </select>
+      <div class="filter-row">
+        <span class="filter-label">テーマ<br><small>（複数選択可）</small></span>
+        <div class="chip-group" id="chips-category">
+          <button type="button" class="filter-chip" data-group="category" data-value="仕事・学び" aria-pressed="false">仕事・学び</button>
+          <button type="button" class="filter-chip" data-group="category" data-value="お金" aria-pressed="false">お金</button>
+          <button type="button" class="filter-chip" data-group="category" data-value="健康・美容" aria-pressed="false">健康・美容</button>
+          <button type="button" class="filter-chip" data-group="category" data-value="家族" aria-pressed="false">家族</button>
+          <button type="button" class="filter-chip" data-group="category" data-value="人間関係・趣味" aria-pressed="false">人間関係・趣味</button>
+        </div>
       </div>
 
-      <div class="filter-group">
-        <label for="filter-media">メディア</label>
-        <select id="filter-media">
-          <option value="ALL">すべて</option>
-          <option value="note">note</option>
-          <option value="ブログ">ブログ</option>
-          <option value="YouTube">YouTube</option>
-          <option value="TikTok">TikTok</option>
-        </select>
+      <div class="filter-row">
+        <span class="filter-label">メディア<br><small>（複数選択可）</small></span>
+        <div class="chip-group" id="chips-media">
+          <button type="button" class="filter-chip" data-group="media" data-value="note" aria-pressed="false">note</button>
+          <button type="button" class="filter-chip" data-group="media" data-value="ブログ" aria-pressed="false">ブログ</button>
+          <button type="button" class="filter-chip" data-group="media" data-value="YouTube" aria-pressed="false">YouTube</button>
+          <button type="button" class="filter-chip" data-group="media" data-value="TikTok" aria-pressed="false">TikTok</button>
+        </div>
       </div>
 
-      <div class="filter-group">
-        <label for="filter-keyword">キーワード検索</label>
-        <input id="filter-keyword" type="search" placeholder="例：老後、転職、運動、貯蓄" />
+      <div class="filter-bottom">
+        <div class="keyword-wrap">
+          <input id="filter-keyword" type="search" placeholder="キーワード検索（例：老後、転職、運動、貯蓄）" aria-label="キーワード検索" />
+        </div>
+        <button type="button" class="reset-btn" id="reset-filters">選択をすべて解除</button>
       </div>
     </section>
 
@@ -320,10 +385,8 @@
   </main>
 
   <script>
-    // ▼ ここに GAS Webアプリの /exec URL を設定しています ▼
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxY7mWbmpUC8WVR3R626pfTr4scG1K8mwkWxLwyUArEHFrPlvJ1u_oI3Tg7dHuSu2hrvA/exec";
 
-    // 通信失敗時や初期表示用のフォールバックデータ
     const FALLBACK_ITEMS = [
       {
         id: "n01",
@@ -377,6 +440,12 @@
 
     let allItems = [];
 
+    const selectedFilters = {
+      age: new Set(),
+      category: new Set(),
+      media: new Set()
+    };
+
     function normalizeCategory(raw) {
       const val = String(raw || "").trim();
       if (!val || val === "健康" || val === "美容") return "健康・美容";
@@ -414,16 +483,22 @@
       document.getElementById("kpi-categories").textContent = catSet.size;
     }
 
+    function syncChipStates() {
+      document.querySelectorAll(".filter-chip").forEach(btn => {
+        const group = btn.dataset.group;
+        const value = btn.dataset.value;
+        const active = selectedFilters[group] && selectedFilters[group].has(value);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    }
+
     function renderCards() {
-      const ageVal = document.getElementById("filter-age").value;
-      const catVal = document.getElementById("filter-category").value;
-      const mediaVal = document.getElementById("filter-media").value;
       const kwVal = document.getElementById("filter-keyword").value.trim().toLowerCase();
 
       const filtered = allItems.filter(item => {
-        if (ageVal !== "ALL" && item.targetAge !== ageVal) return false;
-        if (catVal !== "ALL" && item.category !== catVal) return false;
-        if (mediaVal !== "ALL" && item.media !== mediaVal) return false;
+        if (selectedFilters.age.size > 0 && !selectedFilters.age.has(item.targetAge)) return false;
+        if (selectedFilters.category.size > 0 && !selectedFilters.category.has(item.category)) return false;
+        if (selectedFilters.media.size > 0 && !selectedFilters.media.has(item.media)) return false;
         if (kwVal) {
           const hay = [
             item.title,
@@ -443,7 +518,7 @@
 
       const listEl = document.getElementById("card-list");
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="empty">条件に一致する項目が見つかりませんでした。絞り込み条件を変更してみてください。</div>`;
+        listEl.innerHTML = `<div class="empty">条件に一致する項目が見つかりませんでした。選択条件を変更してみてください。</div>`;
         return;
       }
 
@@ -493,6 +568,33 @@
         .replace(/'/g, "&#39;");
     }
 
+    document.querySelectorAll(".filter-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const group = btn.dataset.group;
+        const value = btn.dataset.value;
+        const set = selectedFilters[group];
+        if (!set) return;
+        if (set.has(value)) {
+          set.delete(value);
+        } else {
+          set.add(value);
+        }
+        syncChipStates();
+        renderCards();
+      });
+    });
+
+    document.getElementById("reset-filters").addEventListener("click", () => {
+      selectedFilters.age.clear();
+      selectedFilters.category.clear();
+      selectedFilters.media.clear();
+      document.getElementById("filter-keyword").value = "";
+      syncChipStates();
+      renderCards();
+    });
+
+    document.getElementById("filter-keyword").addEventListener("input", renderCards);
+
     async function loadData() {
       const statusEl = document.getElementById("data-source-status");
       try {
@@ -513,13 +615,9 @@
       }
 
       updateKpis(allItems);
+      syncChipStates();
       renderCards();
     }
-
-    ["filter-age", "filter-category", "filter-media"].forEach(id => {
-      document.getElementById(id).addEventListener("change", renderCards);
-    });
-    document.getElementById("filter-keyword").addEventListener("input", renderCards);
 
     loadData();
   </script>
