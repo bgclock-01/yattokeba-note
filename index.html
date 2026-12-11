@@ -336,7 +336,7 @@
       </div>
       <div class="kpi-card">
         <div class="kpi-label">テーマ分類</div>
-        <div class="kpi-value" id="kpi-categories">0</div>
+        <div class="kpi-value" id="kpi-categories">7</div>
       </div>
     </section>
 
@@ -355,10 +355,12 @@
       <div class="filter-row">
         <span class="filter-label">テーマ<br><small>（複数選択可）</small></span>
         <div class="chip-group" id="chips-category">
-          <button type="button" class="filter-chip" data-group="category" data-value="仕事・学び" aria-pressed="false">仕事・学び</button>
-          <button type="button" class="filter-chip" data-group="category" data-value="お金" aria-pressed="false">お金</button>
           <button type="button" class="filter-chip" data-group="category" data-value="健康・美容" aria-pressed="false">健康・美容</button>
+          <button type="button" class="filter-chip" data-group="category" data-value="お金" aria-pressed="false">お金</button>
           <button type="button" class="filter-chip" data-group="category" data-value="家族" aria-pressed="false">家族</button>
+          <button type="button" class="filter-chip" data-group="category" data-value="恋愛・結婚・独身" aria-pressed="false">恋愛・結婚・独身</button>
+          <button type="button" class="filter-chip" data-group="category" data-value="性とパートナーシップ" aria-pressed="false">性とパートナーシップ</button>
+          <button type="button" class="filter-chip" data-group="category" data-value="仕事・学び" aria-pressed="false">仕事・学び</button>
           <button type="button" class="filter-chip" data-group="category" data-value="人間関係・趣味" aria-pressed="false">人間関係・趣味</button>
         </div>
       </div>
@@ -386,6 +388,16 @@
 
   <script>
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxY7mWbmpUC8WVR3R626pfTr4scG1K8mwkWxLwyUArEHFrPlvJ1u_oI3Tg7dHuSu2hrvA/exec";
+
+    const CATEGORIES_7 = [
+      "健康・美容",
+      "お金",
+      "家族",
+      "恋愛・結婚・独身",
+      "性とパートナーシップ",
+      "仕事・学び",
+      "人間関係・趣味"
+    ];
 
     const FALLBACK_ITEMS = [
       {
@@ -449,6 +461,7 @@
     function normalizeCategory(raw) {
       const val = String(raw || "").trim();
       if (!val || val === "健康" || val === "美容") return "健康・美容";
+      if (CATEGORIES_7.includes(val)) return val;
       return val;
     }
 
@@ -478,9 +491,8 @@
     function updateKpis(items) {
       document.getElementById("kpi-total").textContent = items.length;
       const mediaSet = new Set(items.map(i => i.media).filter(Boolean));
-      const catSet = new Set(items.map(i => i.category).filter(Boolean));
       document.getElementById("kpi-media").textContent = mediaSet.size;
-      document.getElementById("kpi-categories").textContent = catSet.size;
+      document.getElementById("kpi-categories").textContent = CATEGORIES_7.length;
     }
 
     function syncChipStates() {
