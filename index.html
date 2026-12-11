@@ -43,21 +43,25 @@
       margin: 0 auto;
     }
 
-    .eyebrow {
+    header .badge {
+      display: inline-block;
       font-size: 12px;
       font-weight: 700;
       color: var(--accent);
-      letter-spacing: 0.06em;
-      margin-bottom: 6px;
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
     }
 
     h1 {
       margin: 0 0 8px;
-      font-size: 24px;
-      line-height: 1.35;
+      font-size: 26px;
+      line-height: 1.3;
     }
 
-    .subtitle {
+    header p {
       margin: 0;
       color: var(--muted);
       font-size: 14px;
@@ -310,9 +314,9 @@
 <body>
   <header>
     <div class="container">
-      <div class="eyebrow">YATTOKEBA NOTE</div>
-      <h1>やっとけばノート｜メディア別・年代別 後悔＆先回りリスト</h1>
-      <p class="subtitle">30代〜70代のリアルな「やっておけばよかった」から、今すぐ動ける先回り対策を整理します。</p>
+      <span class="badge">30〜70代に向けた先回りガイド（YouTube・TikTok・note・ブログ）</span>
+      <h1>やっとけばノート</h1>
+      <p>先輩たちの「あの時やっておけば…」を先回りで防ぐ年代別リスト</p>
       <div class="status-bar">
         <span class="status-pill" id="data-source-status">読み込み中...</span>
         <span id="result-count">0件表示</span>
